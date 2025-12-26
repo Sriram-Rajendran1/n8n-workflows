@@ -1,0 +1,465 @@
+{
+  "name": "WF_02_Subscribe_User",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "/subscribe",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "0b9e4f56-dce0-4ac9-a29c-32b6fc31693c",
+      "name": "Webhook",
+      "webhookId": "9c2ceb27-be20-437d-89be-abd352dd3c3d"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d2884af8-07dd-4fb7-8665-22348e059de3",
+              "name": "email",
+              "value": "={{ $json.body.email }}",
+              "type": "string"
+            },
+            {
+              "id": "dae36ad2-d35a-4fd2-a8f0-41a51bd3c62c",
+              "name": "subscribed_at",
+              "value": "={{ new Date().toISOString() }}",
+              "type": "string"
+            },
+            {
+              "id": "2c6f47d0-1724-4947-a2de-20ffcec7ae29",
+              "name": "active",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "12d37404-566c-4300-9005-1387c2cdd9fe",
+              "name": "message",
+              "value": "\"Subscription successful\"",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        208,
+        0
+      ],
+      "id": "d16b2b09-1f39-4da1-a9e3-1a4d52929414",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1loOvEN-ExsYnY-RgaNg7mau436abmG_JjtMHsayEiN4",
+          "mode": "list",
+          "cachedResultName": "daily_newsletters",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1loOvEN-ExsYnY-RgaNg7mau436abmG_JjtMHsayEiN4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 2034295313,
+          "mode": "list",
+          "cachedResultName": "UserSubscribedDetails",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1loOvEN-ExsYnY-RgaNg7mau436abmG_JjtMHsayEiN4/edit#gid=2034295313"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "email": "={{ $json.email }}",
+            "subscribed_at": "={{ new Date().toISOString() }}\n",
+            "active": "=true"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "subscribed_at",
+              "displayName": "subscribed_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "active",
+              "displayName": "active",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1104,
+        80
+      ],
+      "id": "b6665bbd-66ab-402d-be2f-8361c359427c",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "75ljSZ28G71WobHL",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1loOvEN-ExsYnY-RgaNg7mau436abmG_JjtMHsayEiN4",
+          "mode": "list",
+          "cachedResultName": "daily_newsletters",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1loOvEN-ExsYnY-RgaNg7mau436abmG_JjtMHsayEiN4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 2034295313,
+          "mode": "list",
+          "cachedResultName": "UserSubscribedDetails",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1loOvEN-ExsYnY-RgaNg7mau436abmG_JjtMHsayEiN4/edit#gid=2034295313"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        416,
+        0
+      ],
+      "id": "98dab4bc-3204-4faa-9f60-7fe85d250938",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "75ljSZ28G71WobHL",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "0db9792b-76d2-46c1-9f29-2b218250ef32",
+              "leftValue": "={{ $json.exists }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        832,
+        0
+      ],
+      "id": "685354ea-7086-4bfd-a131-7ec575fa86ed",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a8c6fd3c-4272-45a7-b7f3-e7eb10b257a8",
+              "name": "message",
+              "value": "=\"You are already subscribed\"",
+              "type": "string"
+            },
+            {
+              "id": "1187cfe6-c4d2-41c2-a710-c43365941d03",
+              "name": "email",
+              "value": "={{ $json.email }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1104,
+        -80
+      ],
+      "id": "e249b138-f553-4d29-9128-b17c546ec83c",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "jsCode": "const incomingEmail = $items(\"Edit Fields\")[0].json.email;\n\nconst sheetEmails = $items(\"Get row(s) in sheet\").map(\n  item => item.json.email\n);\n\nconst exists = sheetEmails.includes(incomingEmail);\n\nreturn [\n  {\n    json: {\n      email: incomingEmail,\n      exists: exists\n    }\n  }\n];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        624,
+        0
+      ],
+      "id": "122d10de-0b19-45e0-94f5-ea2ea36f2576",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1loOvEN-ExsYnY-RgaNg7mau436abmG_JjtMHsayEiN4",
+          "mode": "list",
+          "cachedResultName": "daily_newsletters",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1loOvEN-ExsYnY-RgaNg7mau436abmG_JjtMHsayEiN4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Daily-News",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1loOvEN-ExsYnY-RgaNg7mau436abmG_JjtMHsayEiN4/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1520,
+        80
+      ],
+      "id": "ff8cd8b4-4fa1-41fc-b3fa-3ca23c7aa876",
+      "name": "Get row(s) in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "75ljSZ28G71WobHL",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// ---------- IST Today ----------\nconst today = new Date().toLocaleDateString(\"en-IN\", {\n  timeZone: \"Asia/Kolkata\",\n});\n\n// ---------- FORCE pick subscriber email from Edit Fields2 ----------\n// IMPORTANT: `items` does NOT contain Edit Fields2 data\nconst email =\n  $items(\"Edit Fields2\")[0]?.json?.email ||\n  \"test@example.com\";\n\n// ---------- Find today's newsletter from previous node ----------\nconst todaysNews = items.find(\n  item => item.json.date === today && item.json.html\n);\n\n// ---------- If newsletter exists ----------\nif (todaysNews) {\n  return [\n    {\n      json: {\n        email,\n        subject: `Daily Tech Brief – ${today}`,\n        html: todaysNews.json.html,\n        status: \"READY\",\n      }\n    }\n  ];\n}\n\n// ---------- If newsletter NOT ready (fallback mail) ----------\nreturn [\n  {\n    json: {\n      email,\n      subject: \"Daily Tech Brief – Coming Soon\",\n      html: `\n        <html>\n          <body style=\"font-family:Arial;padding:20px;\">\n            <h2>🛠 Daily Tech Brief</h2>\n            <p>Your news is getting ready 🚀</p>\n          </body>\n        </html>\n      `,\n      status: \"PENDING\",\n    }\n  }\n];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1728,
+        80
+      ],
+      "id": "8fef42e6-dddc-4186-8c41-27dacd0e9f44",
+      "name": "Code in JavaScript1",
+      "executeOnce": false
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "dbd1ec63-2ee0-4ee0-9a1c-cad5275bcd40",
+              "name": "email",
+              "value": "={{ $json.email }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1312,
+        80
+      ],
+      "id": "66745857-ae9d-4660-a66c-874409582446",
+      "name": "Edit Fields2"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Code in JavaScript1').item.json.email }}",
+        "subject": "={{ $('Code in JavaScript1').item.json.subject }}",
+        "message": "={{ $('Code in JavaScript1').item.json.html }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1968,
+        80
+      ],
+      "id": "2b31cf6c-073c-49d7-970c-f7e8d6f57b0f",
+      "name": "Send a message1",
+      "webhookId": "4787da79-916c-49c8-8fdc-60a2c58c036b",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "ZtaJRCTU424EzsVg",
+          "name": "Ram's Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet1": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript1": {
+      "main": [
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields2": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Kolkata",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "versionId": "53d837a5-0e54-43f0-9b28-4dc2e60a5b4a",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "d18cac2d62841b5576b3375ae9280ec21a0717f91f901e8154955e269e782d20"
+  },
+  "id": "mcV7oAD3TSRDpswF",
+  "tags": []
+}

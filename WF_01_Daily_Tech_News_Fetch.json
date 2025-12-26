@@ -1,0 +1,788 @@
+{
+  "name": "WF_01_Daily_Tech_News_Fetch",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 6
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -144,
+        240
+      ],
+      "id": "de93e156-d417-453e-a932-cd2e098fa718",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "url": "https://techcrunch.com/feed/",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        160,
+        0
+      ],
+      "id": "f5e1ba95-82d4-43c5-8663-13b4c4544d0f",
+      "name": "RSS Read"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ccbd9519-8540-47aa-bed3-fd3d11df6548",
+              "name": "title",
+              "value": "={{ $json.title }}",
+              "type": "string"
+            },
+            {
+              "id": "0ce163e8-dce6-4536-b9b2-1e5c8fc3d319",
+              "name": "content",
+              "value": "={{ $json.content }}",
+              "type": "string"
+            },
+            {
+              "id": "f1939e41-a1e4-4e51-82ec-44235e51b548",
+              "name": "contentSnip",
+              "value": "={{ $json.contentSnippet }}",
+              "type": "string"
+            },
+            {
+              "id": "29919731-91c2-4bab-ad25-efcff711974f",
+              "name": "category",
+              "value": "={{ $json.categories }}",
+              "type": "array"
+            },
+            {
+              "id": "173d4355-4175-4b7b-ae67-d91269949a84",
+              "name": "published_at",
+              "value": "=published_at → {{ $json.isoDate || $json.pubDate || $json.publishedDate }}\n",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        368,
+        0
+      ],
+      "id": "4b88e537-a270-4e84-b896-59d02a5ac533",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "url": "https://news.google.com/rss/search?q=site:theverge.com+technology&hl=en-IN&gl=IN&ceid=IN:en",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        160,
+        160
+      ],
+      "id": "3f59a595-91bd-4a2a-92a9-cb7c3f698fa8",
+      "name": "RSS Read1"
+    },
+    {
+      "parameters": {
+        "url": "https://www.wired.com/feed/rss",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        160,
+        336
+      ],
+      "id": "46ef2e59-c90b-44e9-a9e1-d76284d55631",
+      "name": "RSS Read2"
+    },
+    {
+      "parameters": {
+        "url": "https://www.techmeme.com/feed.xml",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        160,
+        496
+      ],
+      "id": "2c586103-b618-410b-8e81-4fb6a9905f1c",
+      "name": "RSS Read3"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ccbd9519-8540-47aa-bed3-fd3d11df6548",
+              "name": "title",
+              "value": "={{ $json.title }}",
+              "type": "string"
+            },
+            {
+              "id": "0ce163e8-dce6-4536-b9b2-1e5c8fc3d319",
+              "name": "content",
+              "value": "={{ $json.content }}",
+              "type": "string"
+            },
+            {
+              "id": "f1939e41-a1e4-4e51-82ec-44235e51b548",
+              "name": "contentSnip",
+              "value": "={{ $json.contentSnippet }}",
+              "type": "string"
+            },
+            {
+              "id": "7c80f2e8-04c5-45f4-b050-2848303141c6",
+              "name": "published_at",
+              "value": "=published_at → {{ $json.isoDate || $json.pubDate || $json.publishedDate }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        368,
+        160
+      ],
+      "id": "391841ac-e322-4637-a43d-0fa95d29572d",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ccbd9519-8540-47aa-bed3-fd3d11df6548",
+              "name": "title",
+              "value": "={{ $json.title }}",
+              "type": "string"
+            },
+            {
+              "id": "0ce163e8-dce6-4536-b9b2-1e5c8fc3d319",
+              "name": "content",
+              "value": "={{ $json.content }}",
+              "type": "string"
+            },
+            {
+              "id": "f1939e41-a1e4-4e51-82ec-44235e51b548",
+              "name": "contentSnip",
+              "value": "={{ $json.contentSnippet }}",
+              "type": "string"
+            },
+            {
+              "id": "29919731-91c2-4bab-ad25-efcff711974f",
+              "name": "category",
+              "value": "={{ $json.categories }}",
+              "type": "array"
+            },
+            {
+              "id": "0a3d886f-8d57-45e8-bc83-e12e17b2e424",
+              "name": "published_at",
+              "value": "=published_at → {{ $json.isoDate || $json.pubDate || $json.publishedDate }}\n",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        368,
+        336
+      ],
+      "id": "7f17125b-911a-41fa-a8a9-dde07599a495",
+      "name": "Edit Fields2"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ccbd9519-8540-47aa-bed3-fd3d11df6548",
+              "name": "title",
+              "value": "={{ $json.title }}",
+              "type": "string"
+            },
+            {
+              "id": "0ce163e8-dce6-4536-b9b2-1e5c8fc3d319",
+              "name": "content",
+              "value": "={{ $json.content }}",
+              "type": "string"
+            },
+            {
+              "id": "f1939e41-a1e4-4e51-82ec-44235e51b548",
+              "name": "contentSnip",
+              "value": "={{ $json.contentSnippet }}",
+              "type": "string"
+            },
+            {
+              "id": "cb2931d0-7c2e-45a8-9673-d82b0f82dcb7",
+              "name": "published_at",
+              "value": "=published_at → {{ $json.isoDate || $json.pubDate || $json.publishedDate }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        368,
+        496
+      ],
+      "id": "a4207e3f-728d-46b6-9ab8-44b7781b4dc7",
+      "name": "Edit Fields3"
+    },
+    {
+      "parameters": {
+        "numberInputs": 4
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        672,
+        224
+      ],
+      "id": "dd50ab07-ebb9-4079-b029-933733584629",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "jsCode": "const seen = new Set();\n\nreturn items.filter(item => {\n  const title = (item.json.title || \"\").toLowerCase();\n  const summary = (item.json.summary || \"\").toLowerCase();\n\n  const key = (title + summary)\n    .replace(/[^a-z0-9]/g, \"\")\n    .slice(0, 120);\n\n  if (seen.has(key)) return false;\n  seen.add(key);\n  return true;\n});\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        864,
+        256
+      ],
+      "id": "bf2093ca-f4c8-49ea-a834-9c3ba09ca0c3",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "GPT-4O-MINI"
+        },
+        "responses": {
+          "values": [
+            {
+              "content": "=Here is the list of news items:\n\n{{ $json.news }}\n\nTasks:\n- Select top 6–8 important tech stories\n- Group by category\n- Write short summaries\n- Return clean inner HTML only\n"
+            },
+            {
+              "role": "system",
+              "content": "=You are a professional tech newsletter editor.\n\nIMPORTANT:\n- Generate ONLY the inner HTML content (no <html>, <head>, <body>)\n- Use only <h2>, <h3>, <p>, <ul>, <li>, <strong>, <a>\n- Do NOT add CSS\n- Do NOT add inline styles\n- Keep it clean and readable\n\nfinally only give me html starting with tags and please remove ```html and end ```\n\nToday’s date: {{ $json.today_date }} (IST)\n"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.1,
+      "position": [
+        1232,
+        272
+      ],
+      "id": "23217efe-a125-44d3-85ba-cec792b899a0",
+      "name": "Message a model",
+      "credentials": {
+        "openAiApi": {
+          "id": "cg1JE5Nlnv6EuvsA",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Collapse ALL incoming items into ONE item\nconst allNews = items.map(item => item.json);\n\nreturn [\n  {\n    json: {\n      news: allNews\n    }\n  }\n];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        256
+      ],
+      "id": "c5cca900-9b73-466d-8e0b-57f6b1c50da1",
+      "name": "Code in JavaScript1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2f642f41-0b64-49d4-853c-66b255b8aeed",
+              "name": "newsletter_html",
+              "value": "={{ $('Message a model').item.json.output[0].content[0].text }}",
+              "type": "string"
+            },
+            {
+              "id": "871acbbc-9116-486b-bf0f-509fee37911c",
+              "name": "generated_at",
+              "value": "={{ new Date().toISOString() }}",
+              "type": "string"
+            },
+            {
+              "id": "4b85cb7a-6042-433c-a4d7-08fffdfae945",
+              "name": "model_status",
+              "value": "={{ $('Message a model').item.json.output[0].status }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1712,
+        256
+      ],
+      "id": "03d0e1b5-a699-4f6c-b401-c28702edda51",
+      "name": "Edit Fields5"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ab9d7b94-4fd1-47c5-9f3f-f2817d28a5a5",
+              "name": "final_html",
+              "value": "={{ $json.newsletter_html }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1888,
+        256
+      ],
+      "id": "4d3abea7-125c-4ad0-9b10-d9a9c8ea1eb0",
+      "name": "Edit Fields6"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1loOvEN-ExsYnY-RgaNg7mau436abmG_JjtMHsayEiN4",
+          "mode": "list",
+          "cachedResultName": "daily_newsletters",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1loOvEN-ExsYnY-RgaNg7mau436abmG_JjtMHsayEiN4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Daily-News",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1loOvEN-ExsYnY-RgaNg7mau436abmG_JjtMHsayEiN4/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "date": "={{ $('Edit Fields4').item.json.today_date }}",
+            "html": "={{ $json.final_html }}",
+            "Created_at": "={{ $('Edit Fields4').item.json.created_at }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "date",
+              "displayName": "date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "html",
+              "displayName": "html",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Created_at",
+              "displayName": "Created_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2240,
+        256
+      ],
+      "id": "1e43837c-e7e9-45e7-9f97-3c99959604e7",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "75ljSZ28G71WobHL",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "45fd2774-0bba-431c-aaeb-a6c3603b37f6",
+              "name": "today_date",
+              "value": "={{ new Date().toLocaleDateString(\"en-IN\", { timeZone: \"Asia/Kolkata\" }) }}",
+              "type": "string"
+            },
+            {
+              "id": "74d1fe56-2fe0-427a-91bb-ffded5d93f2e",
+              "name": "created_at",
+              "value": "={{ new Date().toISOString() }}",
+              "type": "string"
+            },
+            {
+              "id": "7700acdd-a0c1-4da5-86a6-af4e895953b4",
+              "name": "textfromModel",
+              "value": "={{ $json.output[0].content[0].text }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1520,
+        256
+      ],
+      "id": "975aa0d7-f73f-4eaf-ab88-67eed3b729de",
+      "name": "Edit Fields4"
+    },
+    {
+      "parameters": {
+        "sendTo": "sriramrajendran007@gmail.com",
+        "subject": "brief ",
+        "message": "={{ $json.final_html }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        2064,
+        256
+      ],
+      "id": "edd03cf2-db29-49da-aac7-59446b52fb84",
+      "name": "Send a message",
+      "webhookId": "c21e8762-3b0f-4f23-9c9a-22e07b4b77fa",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "ZtaJRCTU424EzsVg",
+          "name": "Ram's Gmail account"
+        }
+      },
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "45fd2774-0bba-431c-aaeb-a6c3603b37f6",
+              "name": "today_date",
+              "value": "={{ new Date().toLocaleDateString(\"en-IN\", { timeZone: \"Asia/Kolkata\" }) }}",
+              "type": "string"
+            },
+            {
+              "id": "74d1fe56-2fe0-427a-91bb-ffded5d93f2e",
+              "name": "created_at",
+              "value": "={{ new Date().toISOString() }}",
+              "type": "string"
+            },
+            {
+              "id": "7700acdd-a0c1-4da5-86a6-af4e895953b4",
+              "name": "textfromModel",
+              "value": "={{ $json.output[0].content[0].text }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1248,
+        64
+      ],
+      "id": "77d94734-9beb-4ae4-bd21-398b20cc7335",
+      "name": "Edit Fields7"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "RSS Read",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "RSS Read1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "RSS Read2",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "RSS Read3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RSS Read": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RSS Read1": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RSS Read2": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RSS Read3": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Edit Fields2": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Edit Fields3": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 3
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript1": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields7",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields5": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields6": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields4": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields7": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Kolkata",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "versionId": "b90b0677-f7c4-4702-a721-651b4476accc",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "d18cac2d62841b5576b3375ae9280ec21a0717f91f901e8154955e269e782d20"
+  },
+  "id": "sOTAYALnMzDL1wQc",
+  "tags": []
+}
